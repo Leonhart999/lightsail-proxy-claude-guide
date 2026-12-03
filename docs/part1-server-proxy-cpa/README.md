@@ -39,7 +39,7 @@
    - **常用邮箱**：建议 Gmail / Outlook 等稳定邮箱。
    - **支持外币的信用卡或借记卡**：Visa / Mastercard，卡内预留 `$1–$2` 用于预授权扣款验证（验证通过后会自动退回）。
    - **手机号**：用于接收短信或语音验证码（`+86` 可用）。
-3. 账单地址用拼音填写真实地址；支持计划选择 **Basic support - Free（免费基本支持）**。
+3. 账单地址用拼音填写真实地址；支持计划选择付费账号（内含100刀免费额度），并进行银行卡绑定
 4. 等待几分钟至数小时账号激活完成后，**立刻完成两项基础防护**：
    - **开启 MFA 两步验证**：右上角账号名 → *Security credentials* → 绑定手机验证器（如 Google Authenticator / Microsoft Authenticator）。
    - **设置月度账单告警**：进入 *Billing and Cost Management → Budgets*，新建一个 Monthly cost budget（例如 `$15`），超额即发邮件提醒，避免流量超标产生高额账单。
