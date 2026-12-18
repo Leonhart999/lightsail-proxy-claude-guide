@@ -145,7 +145,7 @@ sudo nginx -t && sudo systemctl reload nginx
    - **管理密钥**：填入第一篇在 CPA `config.yaml` 中设置的管理密钥。
 4. 保存后进入面板，即可看到 CPA 的账号列表、实时请求与用量统计图表。
 
-[../../assets/images/10-cpamp-dashboard.png]
+![CPAMP 仪表盘与用量概览](../../assets/images/10-cpamp-dashboard.png)
 
 > **备份提示**：CPAMP 的统计数据与加密密钥存放在 `/opt/cpamp/data/usage.sqlite` 和 `/opt/cpamp/data/data.key`，后续备份或迁移时这两个文件需要成对保存。
 
@@ -235,14 +235,14 @@ sudo nginx -t && sudo systemctl reload nginx
 
 1. 浏览器打开 `https://gateway.example.com`，按引导创建 Root 管理员账号与强密码，并登录控制台。
 
-[../../assets/images/09-newapi-overview.png]
+![New API 控制台概览](../../assets/images/09-newapi-overview.png)
 
 2. 进入 **系统设置**，立即完成以下三项配置：
    - **关闭公开注册**：在 **身份验证** 中关闭“允许新用户注册”与“允许通过密码注册”，防止陌生人自行注册消耗额度。需要给朋友开号时，由管理员在后台手动创建用户或直接分发子令牌。
    - **设置会话保持与失败重试（`RetryTimes`）**：在 **请求策略 → 会话与重试** 中配置会话保持策略（推荐“优先原渠道，失败允许切换”）及最大重试次数（如 `2`–`3`），当主力渠道限流或偶发 5xx 时自动切换到备用渠道重试。
    - **检查自用模式与模型定价**：如果仅个人或熟人小范围使用，可开启自用模式；若需准确统计费用，在 **模型** 页面为常用模型配置对应倍率，避免未配置的模型触发默认高倍率计费。
 
-[../../assets/images/11-newapi-settings.png]
+![New API 会话与重试策略设置](../../assets/images/11-newapi-settings.png)
 
 ---
 
@@ -286,7 +286,7 @@ sudo nginx -t && sudo systemctl reload nginx
 
 在渠道列表页面，依次点击每个渠道右上角的 **测试连接** 按钮，确认返回正常延迟且无报错，同时可在卡片上直观调整各渠道的优先级与权重。
 
-[../../assets/images/12-newapi-channels.png]
+![New API 多模型渠道与优先级管理](../../assets/images/12-newapi-channels.png)
 
 ---
 
@@ -305,7 +305,7 @@ sudo nginx -t && sudo systemctl reload nginx
   - 额度：按需设置固定额度与过期时间
   - 高级设置 → **模型限制**：仅勾选允许对方调用的模型
 
-[../../assets/images/13-newapi-tokens.png]
+![New API 独立令牌与模型限制管理](../../assets/images/13-newapi-tokens.png)
 
 > **安全原则**：对外只分发 New API 生成的子令牌（`sk-...`），**不要把 CPA 的客户端 Key（`sk-cpa-...`）发给任何人**。如果某个子令牌泄露或不再使用，直接在 New API 后台单独禁用或删除即可，不影响其他人和主账号。
 
@@ -342,7 +342,7 @@ claude -p "reply ok"
 1. 打开 `https://gateway.example.com`，在 **使用日志** 页面可以看到刚才的调用记录、命中的渠道、首字耗时与消耗 Token。
 2. 打开 `https://cpamp.example.com`，在仪表盘与用量分析页面可以看到 CPA 同步记录了本次请求。
 
-[../../assets/images/14-newapi-logs.png]
+![New API 使用日志与调用链路核对](../../assets/images/14-newapi-logs.png)
 
 ---
 
