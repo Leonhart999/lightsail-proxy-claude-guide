@@ -1,6 +1,6 @@
 # 第二篇：Mullvad 浏览器注册 Claude Pro、OAuth 接入 CPA 与 CC Switch 配置教程
 
-> 返回首页：[总览导航](../../README.md) ｜ 上一篇：[第一篇：AWS Lightsail 搭建代理节点、订阅网站、v2rayN 与 CPA](../part1-server-proxy-cpa/README.md)
+> 返回首页：[总览导航](../../README.md) ｜ 上一篇：[第一篇：AWS Lightsail 搭建代理节点、订阅网站、v2rayN 与 CPA](../part1-server-proxy-cpa/README.md) ｜ 下一篇：[第三篇：多模型聚合、用量统计与分 Key 共享（CPAMP + New API）](../part3-cpamp-newapi-gateway/README.md)
 
 在第一篇搭好自己的代理节点与 CPA 服务后，本篇带你安全走通 Claude Pro 的注册、订阅与 API 接入全流程：
 1. 安装 **Mullvad 指纹浏览器** 与 **CC Switch**
@@ -188,3 +188,9 @@ claude -p "reply ok"
 2. **注意 5 小时窗口额度与并发**：Pro 订阅受动态滚动窗口限制，若 Claude Code 同时拉起过多子代理或超高并发，可能触发 429 限流，等待冷却恢复即可，不要短时间反复猛刷重试。
 3. **保护好你的 CPA Key**：`sk-cpa-...` 具备调用 CPA 全部模型的权限且无按人限额，切勿外传；若后续需要分享给朋友使用，建议在 CPA 前面再部署一层 **New API** 网关按人发子 Key 并限制可用模型。
 4. **备份关键目录**：定期备份服务器上的 `/opt/cliproxyapi/config.yaml` 与 `/opt/cliproxyapi/auths/`（妥善离线加密保存，切勿上传网盘公开链接或 GitHub）。
+
+---
+
+如果你希望进一步接入用量统计面板、聚合多个模型上游或安全地分 Key 给朋友使用，可以继续阅读：
+
+👉 **[第三篇：多模型聚合、用量统计与分 Key 共享（CPAMP + New API）](../part3-cpamp-newapi-gateway/README.md)**
